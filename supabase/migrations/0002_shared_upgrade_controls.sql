@@ -27,4 +27,3 @@ revoke all on public.space_invitations from anon;
 drop policy if exists "users delete their own daily answer" on public.daily_answers;
 create policy "users delete their own daily answer" on public.daily_answers
   for delete to authenticated using (user_id=auth.uid() and public.is_space_member(space_id));
-

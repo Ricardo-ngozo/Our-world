@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
   const email = input.email?.trim().toLowerCase();
   const displayName = input.display_name?.trim().slice(0, 60) || 'My person';
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'Enter a valid email address.' });
-  if (email === authData.user.email?.toLowerCase()) return json(400, { error: 'Use your partnerâ€™s email address.' });
+  if (email === authData.user.email?.toLowerCase()) return json(400, { error: 'Use your partner’s email address.' });
 
   const { data: memberships, error: membershipError } = await admin.from('space_members').select('space_id').eq('user_id', authData.user.id);
   if (membershipError || memberships?.length !== 1) return json(403, { error: 'Only a member of one private space can send its invitation.' });
@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
   if (previousInvite?.status === 'pending') {
     const { data: invitedAccount, error: invitedAccountError } = await admin.auth.admin.getUserById(previousInvite.invited_user_id);
     if (invitedAccountError) return json(500, { error: 'Could not check the expired invitation account.' });
-    if (invitedAccount.user?.email_confirmed_at) return json(409, { error: 'The invite was opened but not finished. Ask your person to use â€œForgot your password?â€ on the sign-in page.' });
+    if (invitedAccount.user?.email_confirmed_at) return json(409, { error: 'The invite was opened but not finished. Ask your person to use “Forgot your password?” on the sign-in page.' });
     const { error: removeExpiredError } = await admin.auth.admin.deleteUser(previousInvite.invited_user_id);
     if (removeExpiredError) return json(500, { error: 'Could not clear the expired invitation. Remove its unconfirmed user from Supabase Auth, then try again.' });
   }
@@ -74,4 +74,3 @@ Deno.serve(async (req: Request) => {
   }
   return json(200, { ok: true, expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
 });
-
