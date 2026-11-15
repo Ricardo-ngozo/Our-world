@@ -456,11 +456,41 @@ body,
   background-color: rgb(32 32 32 / 95%);
   background-image: none;
 }
+.map-panel { filter: none; }
+.map-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 10px 0 14px; }
+.map-distance-panel,
+.map-live-panel,
+.home-address-form { min-width: 0; padding: 17px 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.map-distance-panel { display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 3px solid #3978a8; }
+.map-distance-panel strong { color: var(--ink); font: 500 clamp(19px,2.6vw,27px)/1.2 'Playfair Display',serif; }
+.map-distance-panel small,
+.map-live-panel p,
+.home-address-fields small { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.map-live-panel { border-left: 3px solid var(--watermelon); }
+.map-live-panel p { min-height: 33px; margin: 8px 0 12px; }
+.home-address-form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 14px 20px; margin: 12px 0 16px; }
+.home-address-fields { display: grid; gap: 7px; min-width: 0; }
+.home-address-fields label { color: var(--ink); font-size: 11px; font-weight: 600; }
+.home-address-fields input { display: block; width: 100%; height: 40px; margin-top: 6px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); outline: none; }
+.home-address-fields input:focus { border-color: #3978a8; box-shadow: 0 0 0 3px rgb(57 120 168 / 13%); }
+.home-address-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.home-address-actions .primary-btn { white-space: nowrap; }
+.map-status { margin: 6px 0 12px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.map-credit { padding: 0 2px; }
+.dark .map-distance-panel,
+.dark .map-live-panel,
+.dark .home-address-form { background: var(--paper); border-color: var(--line); }
+.dark .home-address-fields input { background: #171717; color: var(--ink); }
 @media (max-width: 680px) {
   .page-content {
     background-attachment: scroll, scroll;
     background-position: center, center top;
     background-size: cover, auto 70vh;
   }
+  .map-tools { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .home-address-form { grid-template-columns: minmax(0,1fr); align-items: stretch; padding: 14px; }
+  .home-address-actions { flex-direction: row; align-items: center; }
+  .home-address-actions .primary-btn { white-space: normal; }
 }
+
 
