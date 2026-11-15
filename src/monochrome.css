@@ -15,6 +15,9 @@
   --section-photo-filter: grayscale(1);
   --section-photo-opacity: .88;
   --section-photo-blend: luminosity;
+  --section-accent-raw: #66645f;
+  --section-accent: var(--section-accent-raw);
+  --section-tint: #e9e9e7;
 }
 
 body,
@@ -23,19 +26,22 @@ body,
   color: var(--ink);
 }
 
-.app-frame:has(.side-scroll .nav-link:nth-of-type(1).active) { --section-photo: url('/images/12-couple-in-the-room.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(2).active) { --section-photo: url('/images/20-mr-and-mrs.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(3).active) { --section-photo: url('/images/19-shoulder-embrace.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(4).active) { --section-photo: url('/images/18-shared-dinner.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(5).active) { --section-photo: url('/images/16-travel-together.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(6).active) { --section-photo: url('/images/15-playful-hands.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(7).active) { --section-photo: url('/images/14-fries-date.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(8).active) { --section-photo: url('/images/13-couple-running.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(9).active) { --section-photo: url('/images/17-quiet-embrace.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(10).active) { --section-photo: url('/images/21-close-together.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(11).active) { --section-photo: url('/images/16-travel-together.jpg'); }
-.app-frame:has(.side-scroll .nav-link:nth-of-type(12).active) { --section-photo: url('/images/04-night-building.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(1).active) { --section-photo: url('/images/12-couple-in-the-room.jpg'); --section-accent-raw: #8d7059; --section-tint: #f0e9e2; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(2).active) { --section-photo: url('/images/20-mr-and-mrs.jpg'); --section-accent-raw: #68686a; --section-tint: #e9e9e8; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(3).active) { --section-photo: url('/images/19-shoulder-embrace.jpg'); --section-accent-raw: #8b5963; --section-tint: #f0e8e9; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(4).active) { --section-photo: url('/images/18-shared-dinner.jpg'); --section-accent-raw: #877651; --section-tint: #efede5; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(5).active) { --section-photo: url('/images/16-travel-together.jpg'); --section-accent-raw: #657d87; --section-tint: #e8edef; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(6).active) { --section-photo: url('/images/15-playful-hands.jpg'); --section-accent-raw: #966b60; --section-tint: #efe8e5; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(7).active) { --section-photo: url('/images/14-fries-date.jpg'); --section-accent-raw: #92773f; --section-tint: #f0ecdf; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(8).active) { --section-photo: url('/images/13-couple-running.jpg'); --section-accent-raw: #71805e; --section-tint: #eaede4; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(9).active) { --section-photo: url('/images/17-quiet-embrace.jpg'); --section-accent-raw: #927969; --section-tint: #eee9e5; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(10).active) { --section-photo: url('/images/21-close-together.jpg'); --section-accent-raw: #6c747c; --section-tint: #e9ebed; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(11).active) { --section-photo: url('/images/16-travel-together.jpg'); --section-accent-raw: #69828b; --section-tint: #e8edef; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(12).active) { --section-photo: url('/images/04-night-building.jpg'); --section-accent-raw: #686865; --section-tint: #e9e9e7; }
 .app-frame:has(.side-scroll .nav-link.active):not(:has(.nav-link:nth-of-type(12).active)) { --section-photo-filter: none; --section-photo-opacity: .95; --section-photo-blend: normal; }
+
+.page-content { background: linear-gradient(180deg, var(--section-tint) 0, var(--bg) 300px); }
+.bottom-nav button.active { color: var(--section-accent); }
 
 .side-panel,
 .pair-card,
@@ -71,7 +77,7 @@ body,
 .sidebar-quote,
 .setting-card label { color: var(--muted); }
 .nav-link:hover,
-.nav-link.active { background: #e4e4e1; color: var(--ink); }
+.nav-link.active { background: var(--section-tint); color: var(--section-accent); }
 .brand-mark,
 .person-avatar { background: #171717; color: #f5f5f3; }
 .pair-avatars > span,
@@ -113,6 +119,8 @@ body,
 .page-heading .eyebrow,
 .page-heading h1,
 .page-heading .page-subtitle { color: var(--ink); }
+.page-heading .eyebrow { color: var(--section-accent); }
+.page-heading { border-color: var(--section-tint); }
 .page-heading .page-subtitle { max-width: 530px; }
 
 .together-hero {
@@ -145,12 +153,12 @@ body,
 .compliment-panel,
 .memory-of-day,
 .invite-card {
-  background-color: #e8e8e6;
+  background-color: var(--section-tint);
   background-image: linear-gradient(90deg, rgb(250 250 248 / 94%), rgb(250 250 248 / 74%)), var(--section-photo);
   background-size: cover;
   background-position: center 45%;
   background-blend-mode: normal, var(--section-photo-blend, luminosity);
-  border-color: #c9c9c6;
+  border-color: color-mix(in srgb, var(--section-accent-raw) 26%, var(--line));
   color: var(--ink);
 }
 .feature-banner h2,
@@ -162,13 +170,14 @@ body,
 .memory-of-day h2,
 .memory-of-day p,
 .panel-kicker { color: var(--ink); }
+.page-content .panel-kicker { color: var(--section-accent); }
 .shortcut-icon,
 .activity-heart,
 .letter-card > span,
 .love-send-grid button > span,
 .game-tile > span,
 .mood-row button,
-.mood-option { background: #e7e7e5; color: #202020; }
+.mood-option { background: var(--section-tint); color: var(--section-accent); }
 .nav-unread,
 .favorite-btn,
 .love-pin { background-color: #444; color: #222; }
@@ -176,7 +185,7 @@ body,
 .memory-tile,
 .memory-image { border-color: var(--line); }
 .invite-nudge,
-.invite-status { background: #e9e9e7; border-color: var(--line); color: var(--ink); }
+.invite-status { background: var(--section-tint); border-color: var(--line); color: var(--ink); }
 .invite-status.accepted,
 .invite-status.expired { background: #dededb; color: var(--ink); }
 .setting-card input,
@@ -229,6 +238,8 @@ body,
   --watermelon: #d2d2d0;
   --watermelon-soft: #3a3a3a;
   --shadow: 0 16px 42px rgb(0 0 0 / 32%);
+  --section-accent: color-mix(in srgb, var(--section-accent-raw) 48%, white);
+  --section-tint: color-mix(in srgb, var(--section-accent-raw) 22%, #202020);
   background: var(--bg);
   color: var(--ink);
 }
@@ -265,7 +276,7 @@ body,
 .dark .user-profile { color: var(--ink); }
 .dark .page-heading > div { mix-blend-mode: screen; }
 .dark .nav-link:hover,
-.dark .nav-link.active { background: #373737; color: white; }
+.dark .nav-link.active { background: var(--section-tint); color: var(--section-accent); }
 .dark .feature-banner,
 .dark .question-panel,
 .dark .compliment-panel,
@@ -278,8 +289,9 @@ body,
 .dark .compliment-panel h3,
 .dark .compliment-panel p,
 .dark .memory-of-day h2,
-.dark .memory-of-day p,
-.dark .panel-kicker { color: var(--ink); }
+.dark .memory-of-day p { color: var(--ink); }
+.dark .page-content .panel-kicker,
+.dark .page-heading .eyebrow { color: var(--section-accent); }
 .dark .setting-card input,
 .dark .auth-card input,
 .dark .form-modal input,
@@ -390,3 +402,65 @@ body,
   .portrait-spread--home .portrait-spread-image-2 { height: min(68vw, 315px); aspect-ratio: 4 / 5; margin-top: 22px; }
   .portrait-spread-copy h2 { font-size: clamp(25px, 8vw, 34px); }
 }
+
+/* Monochrome photographs are section atmosphere, while personal couple photos stay in color. */
+.app-frame:has(.side-scroll .nav-link:nth-of-type(1).active) { --section-photo: url('/images/01-slope.jpg'); --section-tint: #e8e8e6; --section-accent-raw: #454545; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(2).active) { --section-photo: url('/images/02-airline.jpg'); --section-tint: #e5e5e3; --section-accent-raw: #4a4a4a; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(3).active) { --section-photo: url('/images/06-runway.jpg'); --section-tint: #e9e9e7; --section-accent-raw: #515151; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(4).active) { --section-photo: url('/images/09-fingerprints.jpg'); --section-tint: #e6e6e4; --section-accent-raw: #414141; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(5).active) { --section-photo: url('/images/02-airline.jpg'); --section-tint: #e7e7e5; --section-accent-raw: #4c4c4c; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(6).active) { --section-photo: url('/images/04-night-building.jpg'); --section-tint: #e4e4e2; --section-accent-raw: #454545; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(7).active) { --section-photo: url('/images/08-crowd.jpg'); --section-tint: #e8e8e6; --section-accent-raw: #505050; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(8).active) { --section-photo: url('/images/07-staircase.jpg'); --section-tint: #e7e7e5; --section-accent-raw: #474747; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(9).active) { --section-photo: url('/images/05-clock-tower.jpg'); --section-tint: #e7e7e5; --section-accent-raw: #454545; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(10).active) { --section-photo: url('/images/03-pagoda.jpg'); --section-tint: #e6e6e4; --section-accent-raw: #414141; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(11).active) { --section-photo: url('/images/10-between-buildings.jpg'); --section-tint: #e4e4e2; --section-accent-raw: #454545; }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(12).active) { --section-photo: url('/images/11-statue.jpg'); --section-tint: #e8e8e6; --section-accent-raw: #4a4a4a; }
+
+/* One subdued image carries behind each full page; foreground cards stay clean and readable. */
+.page-content {
+  min-height: calc(100vh - 64px);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgb(250 250 248 / 88%), rgb(240 240 238 / 94%)),
+    var(--section-photo);
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, cover;
+  background-position: center, center 36%;
+  background-attachment: scroll, fixed;
+}
+.page-heading::after { display: none; }
+.feature-banner,
+.question-panel,
+.compliment-panel,
+.memory-of-day,
+.invite-card {
+  background-color: rgb(250 250 248 / 94%);
+  background-image: none;
+  border-color: var(--line);
+}
+.together-hero {
+  background-image: linear-gradient(110deg, rgb(0 0 0 / 64%), rgb(0 0 0 / 24%)), url('/images/12-couple-in-the-room.jpg');
+}
+.dark .page-content {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgb(20 20 20 / 86%), rgb(20 20 20 / 92%)),
+    var(--section-photo);
+}
+.dark .feature-banner,
+.dark .question-panel,
+.dark .compliment-panel,
+.dark .memory-of-day,
+.dark .invite-card {
+  background-color: rgb(32 32 32 / 95%);
+  background-image: none;
+}
+@media (max-width: 680px) {
+  .page-content {
+    background-attachment: scroll, scroll;
+    background-position: center, center top;
+    background-size: cover, auto 70vh;
+  }
+}
+
