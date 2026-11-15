@@ -300,3 +300,93 @@ body,
   .together-hero { background-position: 56% center; }
   .auth-scene, .splash-shell { background-attachment: scroll; }
 }
+
+.portrait-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 54px);
+  margin: 32px 0 40px;
+}
+.portrait-spread-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .78fr);
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  min-width: 0;
+}
+.portrait-spread-image {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 29vw, 390px);
+  object-fit: cover;
+  object-position: center 28%;
+  filter: none;
+}
+.portrait-spread-image-2 {
+  height: clamp(180px, 23vw, 310px);
+  margin-top: 42px;
+}
+.portrait-spread-copy { max-width: 430px; padding: 10px 0; }
+.portrait-spread-copy .eyebrow { margin: 0 0 10px; color: var(--muted); }
+.portrait-spread-copy h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 500 clamp(25px, 3.2vw, 40px)/1.12 'Playfair Display', serif;
+  letter-spacing: -.035em;
+}
+.portrait-spread-copy > p:last-child { max-width: 340px; margin: 0; color: var(--muted); line-height: 1.7; }
+.portrait-spread--us { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.portrait-spread--us .portrait-spread-copy { order: 1; padding-left: clamp(0px, 2vw, 25px); }
+.portrait-spread--us .portrait-spread-visual { order: 2; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.portrait-spread--us .portrait-spread-image-1 { height: clamp(180px, 23vw, 305px); margin-top: 35px; }
+.portrait-spread--us .portrait-spread-image-2 { height: clamp(235px, 30vw, 400px); margin-top: 0; }
+/* These two photos are already multi-frame collages; keep their full composition visible. */
+.portrait-spread--us .portrait-spread-image-2 {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin-top: 0;
+}
+.portrait-spread--home .portrait-spread-image-2 {
+  height: clamp(240px, 31vw, 390px);
+  aspect-ratio: 4 / 5;
+  object-position: center 30%;
+  margin-top: 32px;
+}
+.portrait-spread--memories { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.portrait-spread--memories .portrait-spread-visual { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.portrait-spread--timeline .portrait-spread-visual { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+.portrait-spread--timeline .portrait-spread-image-1 { height: clamp(180px, 22vw, 295px); margin-top: 40px; }
+.portrait-spread--timeline .portrait-spread-image-2 { height: clamp(240px, 31vw, 410px); margin-top: 0; }
+.portrait-spread--journal { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.portrait-spread--journal .portrait-spread-copy { order: 1; }
+.portrait-spread--journal .portrait-spread-visual { order: 2; }
+.dark .portrait-spread-copy h2 { color: var(--ink); }
+
+@media (max-width: 680px) {
+  .portrait-spread,
+  .portrait-spread--us,
+  .portrait-spread--memories,
+  .portrait-spread--timeline,
+  .portrait-spread--journal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin: 22px 0 28px;
+  }
+  .portrait-spread-copy,
+  .portrait-spread--us .portrait-spread-copy,
+  .portrait-spread--journal .portrait-spread-copy { order: 1; padding: 0; }
+  .portrait-spread-visual,
+  .portrait-spread--us .portrait-spread-visual,
+  .portrait-spread--journal .portrait-spread-visual { order: 2; }
+  .portrait-spread-image,
+  .portrait-spread--us .portrait-spread-image-2,
+  .portrait-spread--timeline .portrait-spread-image-2 { height: min(64vw, 290px); }
+  .portrait-spread-image-2,
+  .portrait-spread--us .portrait-spread-image-1,
+  .portrait-spread--timeline .portrait-spread-image-1 { height: min(54vw, 245px); margin-top: 22px; }
+  .portrait-spread--us .portrait-spread-image-2 { height: auto; aspect-ratio: 1 / 1; margin-top: 0; }
+  .portrait-spread--home .portrait-spread-image-2 { height: min(68vw, 315px); aspect-ratio: 4 / 5; margin-top: 22px; }
+  .portrait-spread-copy h2 { font-size: clamp(25px, 8vw, 34px); }
+}
