@@ -1,0 +1,302 @@
+:root {
+  color-scheme: light;
+  --bg: #f0f0ee;
+  --paper: #fafaf8;
+  --ink: #161616;
+  --muted: #626262;
+  --line: #d5d5d2;
+  --rose: #454545;
+  --wine: #171717;
+  --green: #555;
+  --watermelon: #707070;
+  --watermelon-soft: #e8e8e6;
+  --shadow: 0 14px 40px rgb(0 0 0 / 8%);
+  --section-photo: url('/images/01-slope.jpg');
+  --section-photo-filter: grayscale(1);
+  --section-photo-opacity: .88;
+  --section-photo-blend: luminosity;
+}
+
+body,
+.app-frame {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app-frame:has(.side-scroll .nav-link:nth-of-type(1).active) { --section-photo: url('/images/12-couple-in-the-room.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(2).active) { --section-photo: url('/images/20-mr-and-mrs.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(3).active) { --section-photo: url('/images/19-shoulder-embrace.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(4).active) { --section-photo: url('/images/18-shared-dinner.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(5).active) { --section-photo: url('/images/16-travel-together.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(6).active) { --section-photo: url('/images/15-playful-hands.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(7).active) { --section-photo: url('/images/14-fries-date.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(8).active) { --section-photo: url('/images/13-couple-running.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(9).active) { --section-photo: url('/images/17-quiet-embrace.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(10).active) { --section-photo: url('/images/21-close-together.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(11).active) { --section-photo: url('/images/16-travel-together.jpg'); }
+.app-frame:has(.side-scroll .nav-link:nth-of-type(12).active) { --section-photo: url('/images/04-night-building.jpg'); }
+.app-frame:has(.side-scroll .nav-link.active):not(:has(.nav-link:nth-of-type(12).active)) { --section-photo-filter: none; --section-photo-opacity: .95; --section-photo-blend: normal; }
+
+.side-panel,
+.pair-card,
+.stat-card,
+.setting-card,
+.activity-row,
+.shortcut,
+.chat-layout,
+.song-item,
+.journal-entry,
+.letter-card,
+.letter-open,
+.bucket-row,
+.game-tile,
+.empty-state-box,
+.empty-card,
+.recent-memory,
+.contact-tile,
+.composer .replying {
+  background-color: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.side-panel { background: #f8f8f6; }
+.side-footer { border-color: var(--line); }
+.nav-link,
+.topbar,
+.breadcrumb,
+.top-tools > span,
+.presence-tracker,
+.user-profile,
+.sidebar-quote,
+.setting-card label { color: var(--muted); }
+.nav-link:hover,
+.nav-link.active { background: #e4e4e1; color: var(--ink); }
+.brand-mark,
+.person-avatar { background: #171717; color: #f5f5f3; }
+.pair-avatars > span,
+.pair-avatars > span + span { background: #242424; border-color: var(--paper); color: white; }
+.pair-card small,
+.pair-card small i,
+.online-dot,
+.away-dot { color: var(--muted); background: #676767; }
+.topbar { background: rgb(250 250 248 / 88%); border-color: var(--line); }
+.icon-btn { color: var(--ink); }
+.icon-btn:hover { background: #e8e8e6; }
+
+.page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 150px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f8f8f6;
+}
+.page-heading::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(58%, 620px);
+  background-image: linear-gradient(90deg, #f8f8f6 0%, rgb(248 248 246 / 83%) 17%, rgb(248 248 246 / 8%) 100%), var(--section-photo);
+  background-size: cover;
+  background-position: center 43%;
+  filter: var(--section-photo-filter, grayscale(1)) contrast(1.06);
+  opacity: var(--section-photo-opacity, .88);
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+}
+.page-heading > div,
+.page-heading > button { position: relative; z-index: 1; }
+.page-heading > div { mix-blend-mode: multiply; }
+.page-heading .eyebrow,
+.page-heading h1,
+.page-heading .page-subtitle { color: var(--ink); }
+.page-heading .page-subtitle { max-width: 530px; }
+
+.together-hero {
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 68%), rgb(0 0 0 / 30%) 57%, rgb(0 0 0 / 4%)), url('/images/12-couple-in-the-room.jpg');
+  background-position: center 53%;
+  background-size: cover;
+  color: #fff;
+}
+.together-hero::before,
+.together-hero::after { display: none; }
+.together-hero .eyebrow,
+.together-hero h2,
+.together-hero .day-count,
+.together-hero .hero-note,
+.together-hero .hero-aside > span { color: #fff; }
+.together-hero .day-count small { color: #e0e0e0; }
+.together-hero .hero-aside > button { border-color: rgb(255 255 255 / 55%); background: rgb(0 0 0 / 30%); color: #fff; }
+
+.primary-btn {
+  background: #171717;
+  color: #fff;
+}
+.primary-btn:hover { background: #414141; }
+.outline-btn,
+.text-link,
+.auth-link { color: var(--ink); }
+.outline-btn { border-color: #777; }
+.feature-banner,
+.question-panel,
+.compliment-panel,
+.memory-of-day,
+.invite-card {
+  background-color: #e8e8e6;
+  background-image: linear-gradient(90deg, rgb(250 250 248 / 94%), rgb(250 250 248 / 74%)), var(--section-photo);
+  background-size: cover;
+  background-position: center 45%;
+  background-blend-mode: normal, var(--section-photo-blend, luminosity);
+  border-color: #c9c9c6;
+  color: var(--ink);
+}
+.feature-banner h2,
+.feature-banner p,
+.question-panel h3,
+.question-panel > p,
+.compliment-panel h3,
+.compliment-panel p,
+.memory-of-day h2,
+.memory-of-day p,
+.panel-kicker { color: var(--ink); }
+.shortcut-icon,
+.activity-heart,
+.letter-card > span,
+.love-send-grid button > span,
+.game-tile > span,
+.mood-row button,
+.mood-option { background: #e7e7e5; color: #202020; }
+.nav-unread,
+.favorite-btn,
+.love-pin { background-color: #444; color: #222; }
+.nav-unread { background: #222; }
+.memory-tile,
+.memory-image { border-color: var(--line); }
+.invite-nudge,
+.invite-status { background: #e9e9e7; border-color: var(--line); color: var(--ink); }
+.invite-status.accepted,
+.invite-status.expired { background: #dededb; color: var(--ink); }
+.setting-card input,
+.auth-card input,
+.form-modal input,
+.form-modal textarea,
+.question-panel textarea,
+.chat-aside,
+.message-stream,
+.composer { background-color: var(--paper); color: var(--ink); border-color: var(--line); }
+.message-bubble.mine { background: #171717; color: white; }
+.message-bubble.theirs { background: #e8e8e6; color: var(--ink); }
+.contact-tile { background: #eee; }
+.map-panel { filter: grayscale(1); }
+.love-pin { filter: grayscale(1) drop-shadow(0 2px 3px rgb(0 0 0 / 25%)); }
+
+.auth-scene,
+.splash-shell {
+  background: linear-gradient(120deg, rgb(250 250 248 / 88%), rgb(245 245 243 / 65%)), url('/images/01-slope.jpg') center 52% / cover fixed;
+}
+.auth-card,
+.setup-card,
+.form-modal { background: rgb(250 250 248 / 95%); border-color: #d4d4d1; color: var(--ink); }
+.auth-photo {
+  overflow: hidden;
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 40%), rgb(0 0 0 / 5%)), url('/images/10-between-buildings.jpg');
+  background-size: cover;
+  background-position: center 50%;
+  filter: grayscale(1);
+}
+.auth-photo .sunset { color: white; text-shadow: 0 2px 12px rgb(0 0 0 / 60%); }
+.auth-logo { background: #171717; color: #fff; }
+.auth-card h1,
+.setup-card h1 { color: var(--ink); }
+.auth-sub,
+.secure-note,
+.setup-card > p { color: var(--muted); }
+.modal-shade { background: rgb(0 0 0 / 60%); }
+
+.dark {
+  color-scheme: dark;
+  --bg: #151515;
+  --paper: #202020;
+  --ink: #f0f0ee;
+  --muted: #b5b5b3;
+  --line: #424242;
+  --rose: #ededeb;
+  --wine: #ededeb;
+  --green: #c7c7c5;
+  --watermelon: #d2d2d0;
+  --watermelon-soft: #3a3a3a;
+  --shadow: 0 16px 42px rgb(0 0 0 / 32%);
+  background: var(--bg);
+  color: var(--ink);
+}
+.dark .side-panel,
+.dark .topbar,
+.dark .bottom-nav { background: rgb(24 24 24 / 94%); border-color: var(--line); }
+.dark .pair-card,
+.dark .stat-card,
+.dark .setting-card,
+.dark .activity-row,
+.dark .shortcut,
+.dark .chat-layout,
+.dark .chat-aside,
+.dark .song-item,
+.dark .journal-entry,
+.dark .letter-card,
+.dark .letter-open,
+.dark .bucket-row,
+.dark .game-tile,
+.dark .empty-state-box,
+.dark .empty-card,
+.dark .recent-memory,
+.dark .contact-tile,
+.dark .composer { background: var(--paper); border-color: var(--line); color: var(--ink); }
+.dark .page-heading { background: #202020; border-color: var(--line); }
+.dark .page-heading::after { background-image: linear-gradient(90deg, #202020 0%, rgb(32 32 32 / 82%) 17%, rgb(32 32 32 / 8%) 100%), var(--section-photo); }
+.dark .page-heading .eyebrow,
+.dark .page-heading h1,
+.dark .page-heading .page-subtitle,
+.dark .nav-link,
+.dark .breadcrumb,
+.dark .top-tools > span,
+.dark .presence-tracker,
+.dark .user-profile { color: var(--ink); }
+.dark .page-heading > div { mix-blend-mode: screen; }
+.dark .nav-link:hover,
+.dark .nav-link.active { background: #373737; color: white; }
+.dark .feature-banner,
+.dark .question-panel,
+.dark .compliment-panel,
+.dark .memory-of-day,
+.dark .invite-card { background-color: #191919; background-image: linear-gradient(90deg, rgb(25 25 25 / 94%), rgb(25 25 25 / 70%)), var(--section-photo); background-blend-mode: normal, var(--section-photo-blend, luminosity); color: var(--ink); }
+.dark .feature-banner h2,
+.dark .feature-banner p,
+.dark .question-panel h3,
+.dark .question-panel > p,
+.dark .compliment-panel h3,
+.dark .compliment-panel p,
+.dark .memory-of-day h2,
+.dark .memory-of-day p,
+.dark .panel-kicker { color: var(--ink); }
+.dark .setting-card input,
+.dark .auth-card input,
+.dark .form-modal input,
+.dark .form-modal textarea,
+.dark .question-panel textarea,
+.dark .message-bubble.theirs { background: #171717; color: var(--ink); border-color: var(--line); }
+.dark .message-bubble.mine { background: #ededeb; color: #111; }
+.dark .auth-card,
+.dark .setup-card,
+.dark .form-modal { background: rgb(28 28 28 / 96%); border-color: var(--line); color: var(--ink); }
+.dark .auth-card h1,
+.dark .setup-card h1 { color: var(--ink); }
+.dark .auth-photo { background-image: linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 20%)), url('/images/10-between-buildings.jpg'); }
+
+@media (max-width: 680px) {
+  .page-heading { min-height: 132px; padding: 17px 15px; }
+  .page-heading::after { width: 65%; opacity: .76; }
+  .together-hero { background-position: 56% center; }
+  .auth-scene, .splash-shell { background-attachment: scroll; }
+}
