@@ -28,6 +28,9 @@ Deno.serve(async (req: Request) => {
 
   let input: { email?: string; display_name?: string; create_space?: boolean; space_name?: string; space_id?: string };
   try { input = await req.json(); } catch { return json(400, { error: 'Invalid request.' }); }
+  if (input.create_space === true && authData.user.id !== 'cf1898df-c8f8-4b04-b7ed-1415dbcfe839') {
+    return json(403, { error: 'Only the account owner can create this additional private space.' });
+  }
   const email = input.email?.trim().toLowerCase();
   const displayName = input.display_name?.trim().slice(0, 60) || 'My person';
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'Enter a valid email address.' });
