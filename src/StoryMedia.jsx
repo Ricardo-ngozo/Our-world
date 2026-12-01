@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Upload } from 'lucide-react';
 import { supabase } from './supabase.js';
 
 export const ITUMELENG_SPACE_ID = 'af31c971-88de-4831-8b18-79156c645990';
@@ -155,7 +156,7 @@ export function StoryMediaUpload({ space, uid, records, uploadFile, refresh, act
       <label className="story-media-picker">
         <Upload size={16} /> Add photos and videos
         <input type="file" accept="image/*,video/*" multiple onChange={(event) => {
-          const files = event.target.files;
+          const files = Array.from(event.target.files || []);
           if (files?.length) action(() => addMedia(files), `${files.length} private story visuals added ♡`);
           event.target.value = '';
         }} />
