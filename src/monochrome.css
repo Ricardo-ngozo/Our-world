@@ -82,6 +82,16 @@ body,
 .person-avatar { background: #171717; color: #f5f5f3; }
 .pair-avatars > span,
 .pair-avatars > span + span { background: #242424; border-color: var(--paper); color: white; }
+.profile-avatar.has-photo { overflow: hidden; padding: 0; }
+.profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.profile-photo-setting { display: flex; align-items: center; gap: 14px; padding: 12px; margin: 2px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.profile-photo-preview { width: 58px; height: 58px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #171717; color: #f5f5f3; font: 600 20px 'Playfair Display'; }
+.profile-photo-actions { min-width: 0; }
+.profile-photo-actions > b, .profile-photo-actions > small { display: block; }
+.profile-photo-actions > b { font-size: 10px; }
+.profile-photo-actions > small { margin: 3px 0 8px; color: var(--muted); font-size: 8px; }
+.profile-photo-actions > div { display: flex; align-items: center; gap: 10px; }
+.profile-photo-input { display: none !important; }
 .pair-card small,
 .pair-card small i,
 .online-dot,
