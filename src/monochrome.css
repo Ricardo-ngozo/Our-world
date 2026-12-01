@@ -376,14 +376,16 @@ body,
 .portrait-spread--journal .portrait-spread-visual { order: 2; }
 .portrait-spread--personal .portrait-spread-visual { align-items: stretch; }
 .portrait-spread--personal .portrait-spread-image {
-  height: clamp(230px, 32vw, 420px);
+  height: auto;
+  max-width: 100%;
+  max-height: none;
   margin-top: 0;
   object-fit: contain;
   object-position: center;
-  background: #171716;
-  border-radius: 0;
+  background: transparent;
+  border-radius: 8px;
 }
-.portrait-spread--personal .portrait-spread-image-2 { height: clamp(190px, 27vw, 360px); margin-top: 36px; }
+.portrait-spread--personal .portrait-spread-image-2 { height: auto; margin-top: 36px; }
 .portrait-spread-loading { background: linear-gradient(110deg, #e9e6e2 8%, #f6f3ef 18%, #e9e6e2 33%); background-size: 200% 100%; animation: story-media-shimmer 1.4s linear infinite; }
 @keyframes story-media-shimmer { to { background-position-x: -200%; } }
 .story-media-upload h2 { margin: 4px 0 8px; font: 500 21px 'Playfair Display'; }
@@ -418,7 +420,7 @@ body,
   .portrait-spread--us .portrait-spread-image-2 { height: auto; aspect-ratio: 1 / 1; margin-top: 0; }
   .portrait-spread--home .portrait-spread-image-2 { height: min(68vw, 315px); aspect-ratio: 4 / 5; margin-top: 22px; }
   .portrait-spread--personal .portrait-spread-image,
-  .portrait-spread--personal .portrait-spread-image-2 { height: min(70vw, 360px); margin-top: 0; }
+  .portrait-spread--personal .portrait-spread-image-2 { height: auto; margin-top: 0; }
   .portrait-spread-copy h2 { font-size: clamp(25px, 8vw, 34px); }
 }
 
