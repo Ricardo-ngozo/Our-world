@@ -122,7 +122,7 @@ The export is a JSON copy of shared text and metadata; attached private media re
 
 An owner account can belong to more than one isolated two-person space. From Settings, use **Start fresh with Itumeleng** to create a new space and invite her. The selected space gets its own member rows, profiles, messages, memories, map settings, and private media paths; existing spaces and data are not moved. The owner can switch spaces from the top bar. Each space still has a two-member limit.
 
-For an existing Supabase project, apply `supabase/migrations/20261201115028_separate_spaces_and_scoped_profiles.sql` once, then deploy the updated `supabase/functions/invite-partner/index.ts` as `invite-partner`. Redeploy the static app after those backend changes. Keep the project URL and publishable key in the Render environment as before.
+For an existing Supabase project, apply the new migrations in timestamp order: `supabase/migrations/20261201115028_separate_spaces_and_scoped_profiles.sql`, `supabase/migrations/20261201115907_restrict_profile_trigger_execution.sql`, then `supabase/migrations/20261201120015_restrict_space_helper_api_access.sql`. Deploy the updated `supabase/functions/invite-partner/index.ts` as `invite-partner`, then redeploy the static app. Keep the project URL and publishable key in the Render environment as before.
 
 ### Create an additional private space
 
