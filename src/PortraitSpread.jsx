@@ -47,6 +47,8 @@ const stories = {
 };
 
 export default function PortraitSpread({ variant }) {
+  // These portraits are personal to the original space; keep them out of Itumeleng's view.
+  if (localStorage.getItem('active-space-id') === 'af31c971-88de-4831-8b18-79156c645990') return null;
   const story = stories[variant];
   if (!story) return null;
 
