@@ -39,6 +39,20 @@ Deno.serve(async (req: Request) => {
   const { data: memberships, error: membershipError } = await admin.from('space_members').select('space_id').eq('user_id', authData.user.id);
   if (membershipError || !memberships?.length) return json(403, { error: 'Only an existing member can create or invite to a private space.' });
 
+  if (input.recovery_for_existing === true) {
+    if (authData.user.id !== 'cf1898df-c8f8-4b04-b7ed-1415dbcfe839') return json(403, { error: 'Only the space owner can create a fresh setup link.' });
+    const recoverySpaceId = input.space_id || (memberships.length === 1 ? memberships[0].space_id : '');
+    if (!memberships.some((membership) => membership.space_id === recoverySpaceId)) return json(403, { error: 'Choose a private space you belong to.' });
+    const { data: targetMembers, error: targetError } = await admin.from('space_members').select('user_id').eq('space_id', recoverySpaceId).neq('user_id', authData.user.id);
+    if (targetError || targetMembers?.length !== 1) return json(409, { error: 'This space does not have exactly one partner account.' });
+    const { data: targetAccount, error: targetAccountError } = await admin.auth.admin.getUserById(targetMembers[0].user_id);
+    if (targetAccountError || !targetAccount.user || targetAccount.user.email?.toLowerCase() !== email) return json(404, { error: 'That email is not the paired account in this space.' });
+    if (!targetAccount.user.email_confirmed_at) return json(409, { error: 'This account has not accepted its invitation yet. Send the original invitation instead.' });
+    const { data: recovery, error: recoveryError } = await admin.auth.admin.generateLink({ type: 'recovery', email, options: { redirectTo: `${appOrigin}/` } });
+    if (recoveryError || !recovery.properties?.action_link) return json(400, { error: 'Could not create a password setup link. Check the Auth email configuration and try again.' });
+    return json(200, { ok: true, recovery_link: recovery.properties.action_link });
+  }
+
   let spaceId: string;
   let createdSpaceId: string | null = null;
   if (input.create_space === true) {
