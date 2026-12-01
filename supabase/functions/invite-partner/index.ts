@@ -26,7 +26,7 @@ Deno.serve(async (req: Request) => {
   const { data: authData, error: authError } = await caller.auth.getUser();
   if (authError || !authData.user) return json(401, { error: 'Your sign-in has expired. Sign in again.' });
 
-  let input: { email?: string; display_name?: string };
+  let input: { email?: string; display_name?: string; create_space?: boolean; space_name?: string; space_id?: string };
   try { input = await req.json(); } catch { return json(400, { error: 'Invalid request.' }); }
   const email = input.email?.trim().toLowerCase();
   const displayName = input.display_name?.trim().slice(0, 60) || 'My person';
@@ -34,30 +34,55 @@ Deno.serve(async (req: Request) => {
   if (email === authData.user.email?.toLowerCase()) return json(400, { error: 'Use your partner’s email address.' });
 
   const { data: memberships, error: membershipError } = await admin.from('space_members').select('space_id').eq('user_id', authData.user.id);
-  if (membershipError || memberships?.length !== 1) return json(403, { error: 'Only a member of one private space can send its invitation.' });
-  const spaceId = memberships[0].space_id;
+  if (membershipError || !memberships?.length) return json(403, { error: 'Only an existing member can create or invite to a private space.' });
+
+  let spaceId: string;
+  let createdSpaceId: string | null = null;
+  if (input.create_space === true) {
+    const spaceName = input.space_name?.trim().slice(0, 80) || `Our Little World with ${displayName}`;
+    const { data: newSpace, error: createSpaceError } = await admin.from('spaces').insert({ name: spaceName }).select('id').single();
+    if (createSpaceError || !newSpace) return json(500, { error: 'Could not create the separate private space.' });
+    spaceId = newSpace.id;
+    createdSpaceId = newSpace.id;
+    const { error: ownerError } = await admin.from('space_members').insert({ space_id: spaceId, user_id: authData.user.id, display_name: 'You' });
+    if (ownerError) {
+      await admin.from('spaces').delete().eq('id', spaceId);
+      return json(500, { error: 'Could not add you to the new private space.' });
+    }
+  } else {
+    spaceId = input.space_id || (memberships.length === 1 ? memberships[0].space_id : '');
+    if (!memberships.some((membership) => membership.space_id === spaceId)) return json(403, { error: 'Choose a private space you belong to.' });
+  }
+  const cleanupNewSpace = async () => { if (createdSpaceId) await admin.from('spaces').delete().eq('id', createdSpaceId); };
   const { data: previousInvite, error: previousInviteError } = await admin.from('space_invitations').select('*').eq('space_id', spaceId).order('created_at', { ascending: false }).limit(1).maybeSingle();
-  if (previousInviteError) return json(500, { error: 'Could not check the existing invitation.' });
+  if (previousInviteError) { await cleanupNewSpace(); return json(500, { error: 'Could not check the existing invitation.' }); }
   if (previousInvite?.status === 'pending' && new Date(previousInvite.expires_at) > new Date()) {
+    await cleanupNewSpace();
     return json(409, { error: 'An invitation is already pending. Ask your person to check their inbox.' });
   }
   if (previousInvite?.status === 'pending') {
     const { data: invitedAccount, error: invitedAccountError } = await admin.auth.admin.getUserById(previousInvite.invited_user_id);
-    if (invitedAccountError) return json(500, { error: 'Could not check the expired invitation account.' });
-    if (invitedAccount.user?.email_confirmed_at) return json(409, { error: 'The invite was opened but not finished. Ask your person to use “Forgot your password?” on the sign-in page.' });
+    if (invitedAccountError) { await cleanupNewSpace(); return json(500, { error: 'Could not check the expired invitation account.' }); }
+    if (invitedAccount.user?.email_confirmed_at) { await cleanupNewSpace(); return json(409, { error: 'The invite was opened but not finished. Ask your person to use “Forgot your password?” on the sign-in page.' }); }
     const { error: removeExpiredError } = await admin.auth.admin.deleteUser(previousInvite.invited_user_id);
-    if (removeExpiredError) return json(500, { error: 'Could not clear the expired invitation. Remove its unconfirmed user from Supabase Auth, then try again.' });
+    if (removeExpiredError) { await cleanupNewSpace(); return json(500, { error: 'Could not clear the expired invitation. Remove its unconfirmed user from Supabase Auth, then try again.' }); }
   }
   const { data: people, error: peopleError } = await admin.from('space_members').select('user_id').eq('space_id', spaceId);
-  if (peopleError) return json(500, { error: 'Could not check the space membership.' });
-  if ((people?.length || 0) !== 1) return json(409, { error: 'This space already has two members or needs owner setup.' });
+  if (peopleError || (people?.length || 0) !== 1) {
+    await cleanupNewSpace();
+    return json(409, { error: 'This space already has two members or needs owner setup.' });
+  }
 
   const { data: invitation, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: `${appOrigin}/?invite=1`, data: { display_name: displayName } });
-  if (inviteError || !invitation.user) return json(400, { error: inviteError?.message || 'The invitation could not be sent.' });
+  if (inviteError || !invitation.user) {
+    await cleanupNewSpace();
+    return json(400, { error: inviteError?.message || 'The invitation could not be sent.' });
+  }
   const { error: addError } = await admin.from('space_members').insert({ space_id: spaceId, user_id: invitation.user.id, display_name: displayName });
   if (addError) {
     await admin.auth.admin.deleteUser(invitation.user.id);
-    return json(500, { error: 'The invitation was created but could not be connected to your space. Please retry.' });
+    await cleanupNewSpace();
+    return json(500, { error: 'The invitation was created but could not be connected to its private space. Please retry.' });
   }
   const { error: statusError } = await admin.from('space_invitations').insert({
     space_id: spaceId,
@@ -70,7 +95,8 @@ Deno.serve(async (req: Request) => {
   if (statusError) {
     await admin.from('space_members').delete().eq('space_id', spaceId).eq('user_id', invitation.user.id);
     await admin.auth.admin.deleteUser(invitation.user.id);
+    await cleanupNewSpace();
     return json(500, { error: 'The invitation could not be saved. Please retry.' });
   }
-  return json(200, { ok: true, expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
+  return json(200, { ok: true, space_id: spaceId, expires_at: new Date(Date.now() + 60 * 60 * 1000).toISOString() });
 });

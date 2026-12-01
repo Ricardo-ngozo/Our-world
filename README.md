@@ -117,6 +117,18 @@ The app is restricted to the two Supabase Auth users enrolled in the same space.
 Before deploying these invitation and privacy changes, run `supabase/migrations/0002_shared_upgrade_controls.sql` once in the Supabase SQL Editor. Then deploy the updated `invite-partner` Edge Function. The function records pending invites and uses a one-hour expiry; keep Supabase Auth email OTP expiry set to 3600 seconds so the displayed expiry matches the invitation link. The app then shows pending, accepted, and expired states. An unused expired invite can be replaced from Settings; a link that was already opened should use password recovery instead.
 
 The export is a JSON copy of shared text and metadata; attached private media remains in Storage. “Delete my contributions” removes the signed-in member’s own messages, records, daily answer, and their associated private media. This deletion cannot be undone.
+
+### Create an additional private space
+
+An owner account can belong to more than one isolated two-person space. From Settings, use **Start fresh with Itumeleng** to create a new space and invite her. The selected space gets its own member rows, profiles, messages, memories, map settings, and private media paths; existing spaces and data are not moved. The owner can switch spaces from the top bar. Each space still has a two-member limit.
+
+For an existing Supabase project, apply `supabase/migrations/20261201115028_separate_spaces_and_scoped_profiles.sql` once, then deploy the updated `supabase/functions/invite-partner/index.ts` as `invite-partner`. Redeploy the static app after those backend changes. Keep the project URL and publishable key in the Render environment as before.
+
+### Create an additional private space
+
+An owner account can belong to more than one isolated two-person space. From Settings, use **Start fresh with Itumeleng** to create a new space and invite her. The selected space gets its own member rows, profiles, messages, memories, map settings, and private media paths; existing spaces and data are not moved. The owner can switch spaces from the top bar. Each space still has a two-member limit.
+
+For an existing Supabase project, apply `supabase/migrations/20261201115028_separate_spaces_and_scoped_profiles.sql` once, then deploy the updated `supabase/functions/invite-partner/index.ts` as `invite-partner`. Redeploy the static app after those backend changes. Keep the project URL and publishable key in the Render environment as before.
 ## Build and deploy
 
 Build the static production site locally:
